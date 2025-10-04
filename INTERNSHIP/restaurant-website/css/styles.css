@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Grand Restaurant - Restaurant Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for colors and specific styles not directly in Bootstrap */
+        :root {
+            --green-700: #166534;
+            --green-600: #16a34a;
+            --green-500: #22c55e;
+            --green-800: #0c4a16;
+            --light-mint-green: #f0fdf4;
+            --light-green-border: #d1fae5;
+            --yellow-accent: #facc15;
+            --gray-700: #4b5563;
+            --gray-600: #6b7280;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-mint-green);
+            color: #333;
+        }
+        .container-custom {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-heading {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--green-700);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .card-item {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 1px solid var(--light-green-border);
+        }
+        .btn-primary-custom {
+            background-color: var(--green-500);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+            border: none;
+        }
+        .btn-primary-custom:hover {
+            background-color: var(--green-600);
+            transform: scale(1.05);
+        }
+        /* Add more styles as needed */
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-green-700 to-green-600 text-white p-4 shadow-lg sticky-top">
+        <div class="container-custom d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <h1 class="h2 fw-bolder mb-3 mb-md-0">Green Grand Restaurant</h1>
+            <nav class="navbar navbar-expand-md navbar-dark">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav flex-wrap justify-content-center justify-content-md-end">
+                        <li class="nav-item"><a href="#home" class="nav-link nav-link-custom">Home</a></li>
+                        <li class="nav-item"><a href="#menu" class="nav-link nav-link-custom">Menu</a></li>
+                        <li class="nav-item"><a href="#reservations" class="nav-link nav-link-custom">Reservations</a></li>
+                        <li class="nav-item"><a href="#events" class="nav-link nav-link-custom">Events</a></li>
+                        <li class="nav-item"><a href="#contact" class="nav-link nav-link-custom">Contact</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="text-center p-5 bg-white bg-opacity-80 rounded-4">
+            <h2 class="hero-title">Welcome to Green Grand Restaurant</h2>
+            <p class="hero-subtitle">Where every dish tells a story.</p>
+            <button class="btn btn-primary btn-primary-custom fs-4 py-4 px-5 btn-pulse" onclick="document.getElementById('reservations').scrollIntoView({ behavior: 'smooth' });">Book Your Table Now</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-white">
+        <div class="container-custom px-4 d-flex flex-column flex-lg-row align-items-center gap-5">
+            <div class="col-lg-6">
+                <img src="https://placehold.co/600x400/86efac/166534?text=Our+Story" alt="Restaurant Interior" class="img-fluid rounded-4 shadow-lg">
+            </div>
+            <div class="col-lg-6 text-center text-lg-start">
+                <h2 class="section-heading text-lg-start mb-4">Our Passion for Flavor</h2>
+                <p class="fs-5 lh-base mb-4 text-secondary">
+                    At Green Grand Restaurant, we believe dining is an art. Our chefs craft exquisite dishes using only the freshest, locally sourced ingredients. From classic favorites to innovative creations, every bite is a journey of taste and texture.
+                </p>
+                <p class="fs-6 lh-base text-muted">
+                    We are dedicated to providing an unforgettable culinary experience in a warm and inviting atmosphere. Join us and discover your new favorite dish!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-5" style="background-color: var(--light-mint-green);">
+        <div class="container-custom px-4">
+            <h2 class="section-heading">Our Exquisite Menu</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <!-- Main Courses -->
+                <div class="col">
+                    <div class="card-item p-4">
+                        <img src="https://placehold.co/400x250/d1fae5/166534?text=Butter+Chicken" alt="Butter Chicken Masala" class="img-fluid rounded-3 mb-3" style="height: 224px; object-fit: cover;">
+                        <h3 class="h3 fw-bold mb-2" style="color: var(--green-800);">Butter Chicken Masala</h3>
+                        <p class="text-secondary mb-3 fs-5">Tender chicken pieces simmered in a rich, creamy tomato gravy with aromatic spices.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fs-3 fw-bolder" style="color: var(--green-700);">₹650</span>
+                            <button class="btn btn-primary-custom btn-add-to-cart fs-6" data-item-name="Butter Chicken Masala" data-item-price="650">Add to Cart</button>
+                            <span class="added-message text-success ms-2 d-none">Added!</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more menu items here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations Section -->
+    <section id="reservations" class="py-5 bg-white">
+        <div class="container-custom px-4">
+            <h2 class="section-heading">Reserve Your Table</h2>
+            <div class="col-lg-8 mx-auto bg-white p-5 rounded-4 shadow-lg border border-1" style="border-color: var(--light-green-border) !important;">
+                <form id="reservationForm" class="row g-4">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label fs-5 fw-semibold text-secondary">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-control p-3 rounded-3" placeholder="John Doe" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label fs-5 fw-semibold text-secondary">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control p-3 rounded-3" placeholder="john.doe@example.com" required>
+                    </div>
+                    <div>
+                        <label for="phone" class="form-label fs-5 fw-semibold text-secondary">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-control p-3 rounded-3" placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="date" class="form-label fs-5 fw-semibold text-secondary">Date</label>
+                        <input type="date" id="date" name="date" class="form-control p-3 rounded-3" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="time" class="form-label fs-5 fw-semibold text-secondary">Time</label>
+                        <input type="time" id="time" name="time" class="form-control p-3 rounded-3" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="guests" class="form-label fs-5 fw-semibold text-secondary">Number of Guests</label>
+                        <input type="number" id="guests" name="guests" min="1" max="20" class="form-control p-3 rounded-3" value="2" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="message" class="form-label fs-5 fw-semibold text-secondary">Special Requests</label>
+                        <textarea id="message" name="message" rows="5" class="form-control p-3 rounded-3" placeholder="Any dietary restrictions, allergies, or special occasion details?"></textarea>
+                    </div>
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-primary-custom fs-4 py-4 px-5 mt-3">Confirm Reservation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-5" style="background-color: var(--light-mint-green);">
+        <div class="container-custom px-4">
+            <h2 class="section-heading">Upcoming Events & Promotions</h2>
+            <div class="row row-cols-1 row-cols-lg-2 g-4">
+                <!-- Event 1 -->
+                <div class="col">
+                    <div class="card-item p-4 d-flex flex-column flex-md-row align-items-center gap-4">
+                        <img src="https://placehold.co/250x180/d1fae5/166534?text=Live+Jazz" alt="Live Jazz Night" class="img-fluid rounded-3 w-100 w-md-auto me-md-4 mb-3 mb-md-0 shadow-sm">
+                        <div>
+                            <h3 class="h3 fw-bold mb-2" style="color: var(--green-800);">Enchanting Live Jazz Nights</h3>
+                            <p class="text-secondary mb-2 fs-5">Unwind with soothing jazz melodies every Friday evening. Enjoy special cocktail pairings and a relaxed ambiance.</p>
+                            <p class="text-muted fw-semibold fs-6">Date: Every Friday | Time: 7:30 PM - 10:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more events here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5 bg-white">
+        <div class="container-custom px-4">
+            <h2 class="section-heading">What Our Guests Say</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card-item p-4 text-center">
+                        <p class="fs-4 fst-italic text-secondary mb-4">"An absolute delight! The food was incredible, and the service was impeccable. Highly recommend the Butter Chicken!"</p>
+                        <p class="fs-5 fw-bold" style="color: var(--green-700);">- Sarah L.</p>
+                        <p class="text-muted">Food Critic</p>
+                    </div>
+                </div>
+                <!-- Add more testimonials here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5" style="background-color: var(--light-mint-green);">
+        <div class="container-custom px-4">
+            <h2 class="section-heading">Get in Touch</h2>
+            <div class="col-lg-7 mx-auto bg-white p-5 rounded-4 shadow-lg border border-1 text-center" style="border-color: var(--light-green-border) !important;">
+                <p class="fs-5 mb-3 text-secondary">We'd love to hear from you! Contact us for inquiries, private events, or feedback.</p>
+                <p class="fs-3 fw-bolder" style="color: var(--green-700);">Phone: +1 (123) 456-7890</p>
+                <p class="fs-3 fw-bolder mb-4" style="color: var(--green-700);">Email: info@greengrandrestaurant.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="text-white p-4 text-center" style="background-color: var(--green-800);">
+        <div class="container-custom mx-auto">
+            <p class="fs-6">&copy; 2025 Green Grand Restaurant. All rights reserved.</p>
+            <p class="small mt-2">Crafted with passion for exceptional dining experiences.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // JavaScript for smooth scrolling and active navigation links
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link-custom');
+            const sections = document.querySelectorAll('section');
+            const reservationForm = document.getElementById('reservationForm');
+            const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+
+            // Smooth scrolling for navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Handle reservation form submission
+            reservationForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const name = document.getElementById('name').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+                alert(`Thank you, ${name}! Your reservation for ${date} at ${time} has been confirmed.`);
+                reservationForm.reset();
+            });
+
+            // Handle "Add to Cart" button clicks
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const itemName = button.dataset.itemName;
+                    alert(`${itemName} has been added to your cart!`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

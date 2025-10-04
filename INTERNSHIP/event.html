@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Organizer Hub</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #4a0072; 
+        }
+        .navbar-brand, .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        .hero-section {
+    
+            background: linear-gradient(to right, rgba(102, 0, 153, 0.7), rgba(255, 102, 153, 0.7)), 
+                        url('https://images.unsplash.com/photo-1505373877845-8f2a2ceb5392?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed; 
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            margin-bottom: 40px;
+            position: relative; 
+            overflow: hidden; 
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .hero-section p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+        }
+        .hero-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            color: #f0f0f0; 
+        }
+        .btn-primary {
+            background-color: #ffc107; 
+            border-color: #ffc107;
+            color: #212529; 
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #e0a800;
+            border-color: #e0a800;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .event-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow: hidden; 
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        .event-card img {
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            height: 200px; 
+            object-fit: cover; 
+        }
+        .event-card .card-body {
+            padding: 25px;
+        }
+        .event-card .card-title {
+            font-weight: 600;
+            color: #343a40;
+        }
+        .event-card .card-text {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+        .form-section {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        .form-section h2 {
+            color: #28a745;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+        }
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+        }
+        .footer {
+            background-color: #343a40;
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+        }
+        .message-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none; /* Hidden by default */
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .message-box.show {
+            display: block;
+            opacity: 1;
+        }
+        .message-box.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message-box.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .modal-content {
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .modal-header {
+            background-color: #28a745;
+            color: #fff;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            border-bottom: none;
+        }
+        .modal-header .btn-close {
+            filter: invert(1); 
+        }
+        .modal-title {
+            font-weight: 600;
+        }
+        .modal-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .modal-body p strong {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">EventHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#create-event">Create Event</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div id="messageBox" class="message-box"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1>Organize & Discover Amazing Events</h1>
+            <p>Your one-stop platform to plan, promote, and manage events with ease.</p>
+            <p class="hero-quote">"The best way to predict the future is to create it."</p>
+            <a href="#create-event" class="btn btn-primary">Start Organizing Now</a>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section id="events" class="container my-5">
+        <h2 class="text-center mb-4" style="color: #28a745; font-weight: 600;">Upcoming Events</h2>
+        <div id="eventsContainer" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <!-- Event Card 1 -->
+            <div class="col event-item" data-name="Global Tech Summit 2025" data-description="Join industry leaders and innovators for a deep dive into the future of technology." data-date="Aug 15, 2025" data-time="10:00 AM" data-location="Virtual" data-category="Technology" data-image="https://placehold.co/600x400/28a745/ffffff?text=Tech+Conference">
+                <div class="card event-card">
+                    <img src="https://placehold.co/600x400/28a745/ffffff?text=Tech+Conference" class="card-img-top" alt="Tech Conference">
+                    <div class="card-body">
+                        <h5 class="card-title">Global Tech Summit 2025</h5>
+                        <p class="card-text">Join industry leaders and innovators for a deep dive into the future of technology.</p>
+                        <p class="card-text"><small class="text-muted">Date: Aug 15, 2025 | Location: Virtual</small></p>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill view-details-btn" data-bs-toggle="modal" data-bs-target="#eventDetailsModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Event Card 2 -->
+            <div class="col event-item" data-name="Summer Beats Music Fest" data-description="Experience a weekend of live music, food, and fun under the summer sky." data-date="Sep 01, 2025" data-time="06:00 PM" data-location="City Park" data-category="Music" data-image="https://placehold.co/600x400/ffc107/212529?text=Music+Festival">
+                <div class="card event-card">
+                    <img src="https://placehold.co/600x400/ffc107/212529?text=Music+Festival" class="card-img-top" alt="Music Festival">
+                    <div class="card-body">
+                        <h5 class="card-title">Summer Beats Music Fest</h5>
+                        <p class="card-text">Experience a weekend of live music, food, and fun under the summer sky.</p>
+                        <p class="card-text"><small class="text-muted">Date: Sep 01, 2025 | Location: City Park</small></p>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill view-details-btn" data-bs-toggle="modal" data-bs-target="#eventDetailsModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Event Card 3 -->
+            <div class="col event-item" data-name="Modern Art Showcase" data-description="Discover breathtaking contemporary art from emerging and established artists." data-date="Oct 10, 2025" data-time="02:00 PM" data-location="Art Gallery" data-category="Art & Culture" data-image="https://placehold.co/600x400/007bff/ffffff?text=Art+Exhibition">
+                <div class="card event-card">
+                    <img src="https://placehold.co/600x400/007bff/ffffff?text=Art+Exhibition" class="card-img-top" alt="Art Exhibition">
+                    <div class="card-body">
+                        <h5 class="card-title">Modern Art Showcase</h5>
+                        <p class="card-text">Discover breathtaking contemporary art from emerging and established artists.</p>
+                        <p class="card-text"><small class="text-muted">Date: Oct 10, 2025 | Location: Art Gallery</small></p>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill view-details-btn" data-bs-toggle="modal" data-bs-target="#eventDetailsModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Event Card 4 -->
+            <div class="col event-item" data-name="International Food Fair" data-description="Savor flavors from around the world at this exciting culinary event." data-date="Nov 05, 2025" data-time="11:00 AM" data-location="Exhibition Center" data-category="Food & Drink" data-image="https://placehold.co/600x400/6c757d/ffffff?text=Food+Fair">
+                <div class="card event-card">
+                    <img src="https://placehold.co/600x400/6c757d/ffffff?text=Food+Fair" class="card-img-top" alt="Food Fair">
+                    <div class="card-body">
+                        <h5 class="card-title">International Food Fair</h5>
+                        <p class="card-text">Savor flavors from around the world at this exciting culinary event.</p>
+                        <p class="card-text"><small class="text-muted">Date: Nov 05, 2025 | Location: Exhibition Center</small></p>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill view-details-btn" data-bs-toggle="modal" data-bs-target="#eventDetailsModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Event Card 5 -->
+            <div class="col event-item" data-name="Digital Marketing Workshop" data-description="Learn the latest strategies in digital marketing to boost your online presence." data-date="Dec 01, 2025" data-time="09:00 AM" data-location="Online" data-category="Education" data-image="https://placehold.co/600x400/17a2b8/ffffff?text=Workshop">
+                <div class="card event-card">
+                    <img src="https://placehold.co/600x400/17a2b8/ffffff?text=Workshop" class="card-img-top" alt="Workshop">
+                    <div class="card-body">
+                        <h5 class="card-title">Digital Marketing Workshop</h5>
+                        <p class="card-text">Learn the latest strategies in digital marketing to boost your online presence.</p>
+                        <p class="card-text"><small class="text-muted">Date: Dec 01, 2025 | Location: Online</small></p>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill view-details-btn" data-bs-toggle="modal" data-bs-target="#eventDetailsModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Event Card 6 -->
+            <div class="col event-item" data-name="Annual Charity Run" data-description="Run for a cause and support local charities in our annual community event." data-date="Jan 20, 2026" data-time="08:00 AM" data-location="Downtown" data-category="Sports" data-image="https://placehold.co/600x400/fd7e14/ffffff?text=Sports+Event">
+                <div class="card event-card">
+                    <img src="https://placehold.co/600x400/fd7e14/ffffff?text=Sports+Event" class="card-img-top" alt="Sports Event">
+                    <div class="card-body">
+                        <h5 class="card-title">Annual Charity Run</h5>
+                        <p class="card-text">Run for a cause and support local charities in our annual community event.</p>
+                        <p class="card-text"><small class="text-muted">Date: Jan 20, 2026 | Location: Downtown</small></p>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill view-details-btn" data-bs-toggle="modal" data-bs-target="#eventDetailsModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Event Section -->
+    <section id="create-event" class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-section">
+                    <h2 class="text-center">Create Your Event</h2>
+                    <form id="eventForm">
+                        <div class="mb-3">
+                            <label for="eventName" class="form-label">Event Name</label>
+                            <input type="text" class="form-control" id="eventName" required placeholder="e.g., Annual Tech Meetup">
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventDescription" class="form-label">Event Description</label>
+                            <textarea class="form-control" id="eventDescription" rows="4" required placeholder="Tell us about your event..."></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="eventDate" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="eventDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="eventTime" class="form-label">Time</label>
+                                <input type="time" class="form-control" id="eventTime" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventLocation" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="eventLocation" required placeholder="e.g., Virtual, Convention Center, Central Park">
+                        </div>
+                        <div class="mb-4">
+                            <label for="eventCategory" class="form-label">Category</label>
+                            <select class="form-select" id="eventCategory" required>
+                                <option value="">Select a category</option>
+                                <option value="tech">Technology</option>
+                                <option value="music">Music</option>
+                                <option value="art">Art & Culture</option>
+                                <option value="food">Food & Drink</option>
+                                <option value="sports">Sports</option>
+                                <option value="education">Education</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Submit Event</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details Modal -->
+    <div class="modal fade" id="eventDetailsModal" tabindex="-1" aria-labelledby="eventDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="eventDetailsModalLabel">Event Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalEventImage" src="" class="img-fluid mb-3" alt="Event Image">
+                    <h4 id="modalEventName" class="mb-3"></h4>
+                    <p id="modalEventDescription" class="text-muted"></p>
+                    <p><strong>Date:</strong> <span id="modalEventDate"></span></p>
+                    <p><strong>Time:</strong> <span id="modalEventTime"></span></p>
+                    <p><strong>Location:</strong> <span id="modalEventLocation"></span></p>
+                    <p><strong>Category:</strong> <span id="modalEventCategory"></span></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
+
+                </div>
+            </div>
+        </div>
+    </div >
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <p>&copy; 2025 EventHub. All rights reserved.</p>
+            <p>Contact us: eventshub@gmail.com</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // JavaScript for form validation, dynamic event addition, and message box
+        document.addEventListener('DOMContentLoaded', function() {
+            const eventForm = document.getElementById('eventForm');
+            const messageBox = document.getElementById('messageBox');
+            const eventsContainer = document.getElementById('eventsContainer');
+            const eventDetailsModal = document.getElementById('eventDetailsModal');
+            const heroSection = document.querySelector('.hero-section'); // Get the hero section element
+
+            // Function to display a message
+            function showMessage(message, type) {
+                messageBox.textContent = message;
+                messageBox.className = `message-box show ${type}`; // Add type class (success/error)
+                setTimeout(() => {
+                    messageBox.classList.remove('show');
+                }, 3000); // Hide after 3 seconds
+            }
+
+            // Function to create and append a new event card
+            function addEventCard(eventData) {
+                const colDiv = document.createElement('div');
+                colDiv.className = 'col event-item';
+                // Add data attributes for modal population
+                colDiv.setAttribute('data-name', eventData.name);
+                colDiv.setAttribute('data-description', eventData.description);
+                colDiv.setAttribute('data-date', eventData.date);
+                colDiv.setAttribute('data-time', eventData.time);
+                colDiv.setAttribute('data-location', eventData.location);
+                colDiv.setAttribute('data-category', eventData.category);
+                colDiv.setAttribute('data-image', eventData.image || `https://placehold.co/600x400/cccccc/333333?text=${encodeURIComponent(eventData.category)}`);
+
+
+                colDiv.innerHTML = `
+                    <div class="card event-card">
+                        <img src="${eventData.image || `https://placehold.co/600x400/cccccc/333333?text=${encodeURIComponent(eventData.category)}`}" class="card-img-top" alt="${eventData.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${eventData.name}</h5>
+                            <p class="card-text">${eventData.description.substring(0, 100)}${eventData.description.length > 100 ? '...' : ''}</p>
+                            <p class="card-text"><small class="text-muted">Date: ${eventData.date} | Location: ${eventData.location}</small></p>
+                            <button type="button" class="btn btn-sm btn-outline-success rounded-pill view-details-btn" data-bs-toggle="modal" data-bs-target="#eventDetailsModal">View Details</button>
+                        </div>
+                    </div>
+                `;
+                eventsContainer.prepend(colDiv); // Add new event at the beginning
+            }
+
+            // Event listener for form submission
+            eventForm.addEventListener('submit', function(event) {
+                event.preventDefault(); 
+
+                let isValid = true;
+                const formElements = eventForm.elements;
+                const eventData = {};
+
+                for (let i = 0; i < formElements.length; i++) {
+                    const element = formElements[i];
+    
+                    if (element.hasAttribute('required') && element.value.trim() === '') {
+                        isValid = false;
+                        element.classList.add('is-invalid');
+                    } else {
+                        element.classList.remove('is-invalid');
+                        // Collect data
+                        if (element.id) {
+                            eventData[element.id.replace('event', '').toLowerCase()] = element.value.trim();
+                        }
+                    }
+                }
+                eventData.image = `https://placehold.co/600x400/cccccc/333333?text=${encodeURIComponent(eventData.category || 'Event')}`;
+
+
+                if (isValid) {
+                    // Add the new event card to the DOM
+                    addEventCard(eventData);
+
+                    showMessage('Event created successfully!', 'success');
+                    eventForm.reset(); // Clear the form
+                } else {
+                    showMessage('Please fill in all required fields.', 'error');
+                }
+            });
+
+            // Event listener for "View Details" buttons using event delegation
+            eventsContainer.addEventListener('click', function(event) {
+                if (event.target.classList.contains('view-details-btn')) {
+                    const cardBody = event.target.closest('.event-item'); // Get the parent event-item div
+                    if (cardBody) {
+                        // Populate modal with data from data attributes
+                        document.getElementById('modalEventName').textContent = cardBody.getAttribute('data-name');
+                        document.getElementById('modalEventDescription').textContent = cardBody.getAttribute('data-description');
+                        document.getElementById('modalEventDate').textContent = cardBody.getAttribute('data-date');
+                        document.getElementById('modalEventTime').textContent = cardBody.getAttribute('data-time');
+                        document.getElementById('modalEventLocation').textContent = cardBody.getAttribute('data-location');
+                        document.getElementById('modalEventCategory').textContent = cardBody.getAttribute('data-category');
+                        document.getElementById('modalEventImage').src = cardBody.getAttribute('data-image');
+                        document.getElementById('modalEventImage').alt = cardBody.getAttribute('data-name');
+                    }
+                }
+            });
+
+        
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.pageYOffset;
+                heroSection.style.backgroundPositionY = `${-scrollPosition * 0.3}px`;
+            });
+        });
+    </script>
+</body>
+</html>
